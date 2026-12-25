@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Честита Коледа, мила Бабо! — Картичка за здраве</title>
+  <meta name="description" content="Отвори своята празнична коледна картичка с най-топли пожелания за здраве, дълголетие и светли дни!" />
+  <meta name="theme-color" content="#7d151d" />
+
+  <!-- Open Graph (Viber, WhatsApp, Facebook, Messenger, Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:site_name" content="Коледна картичка за Баба" />
+  <meta property="og:title" content="🎄 Честита Коледа, мила Бабо! Картичка за здраве ❤️" />
+  <meta property="og:description" content="Отвори своята празнична коледна картичка с най-топли пожелания за здраве, дълголетие, топлина и светли дни!" />
+  <meta property="og:url" content="{{BASE_URL}}/" />
+  <meta property="og:image" content="{{BASE_URL}}/og-image.jpg" />
+  <meta property="og:image:secure_url" content="{{BASE_URL}}/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Балканска коледна картичка за здраве за баба с шевица, свещичка и дряново клонче" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🎄 Честита Коледа, мила Бабо! Картичка за здраве ❤️" />
+  <meta name="twitter:description" content="Отвори своята празнична коледна картичка с най-топли пожелания за здраве, дълголетие и светли дни!" />
+  <meta name="twitter:image" content="{{BASE_URL}}/og-image.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marck+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Falling snow canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope Screen (enables seamless audio start on tap) -->
+  <div id="envelope-screen" class="envelope-screen" role="dialog" aria-label="Отвори коледната картичка">
+    <div class="envelope-card">
+      <div class="shevitsa-strip" aria-hidden="true"></div>
+
+      <div class="envelope-body">
+        <p class="envelope-eyebrow">С много обич за Коледа</p>
+        <h1 class="envelope-title">За най-добрата Баба</h1>
+        <p class="envelope-subtitle">
+          Докосни восъчния печат, за да отвориш своята коледна благословия за здраве
+        </p>
+
+        <button id="open-card-btn" class="wax-seal-btn" type="button" aria-label="Отвори картичката и пусни коледна музика">
+          <span class="wax-seal-ring"></span>
+          <span class="wax-seal-core">
+            <svg class="seal-star" viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="32,6 38,24 58,32 38,40 32,58 26,40 6,32 26,24" fill="currentColor"/>
+              <circle cx="32" cy="32" r="6" fill="#7d151d"/>
+            </svg>
+            <span class="wax-seal-text">Отвори</span>
+          </span>
+        </button>
+
+        <p class="audio-hint">🎵 С нежна коледна мелодия</p>
+      </div>
+
+      <div class="shevitsa-strip" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Floating Music Control Bar -->
+  <div id="music-bar" class="music-bar hidden" role="region" aria-label="Управление на музиката">
+    <button id="music-toggle-btn" class="music-btn" type="button" aria-pressed="true">
+      <span id="music-icon" aria-hidden="true">🔊</span>
+      <span id="music-label">Музика: Вкл.</span>
+    </button>
+    <span id="music-source-badge" class="music-badge">Коледна мелодия</span>
+  </div>
+
+  <!-- Main Greeting Card -->
+  <main id="card-wrapper" class="card-wrapper hidden">
+    <article class="greeting-card">
+      <!-- Top Bulgarian Shevitsa Embroidery Border -->
+      <div class="shevitsa-strip" aria-hidden="true"></div>
+
+      <header class="card-header">
+        <span class="header-ornament" aria-hidden="true">✦ ❄ ✦</span>
+        <p class="card-kicker">Коледна благословия за здраве</p>
+        <h1 class="card-title">Честита Коледа, мила Бабо!</h1>
+        <p class="card-subtitle">Да си ни жива, здрава и все така топла светлина в живота ни</p>
+      </header>
+
+      <!-- Hero Balkan Christmas Artwork -->
+      <figure class="hero-frame">
+        <img
+          src="/balkan-christmas.jpg"
+          alt="Топла балканска коледна трапеза с шевица, горяща свещичка, дряново клонче, червени ябълки и орехи"
+          class="hero-image"
+        />
+        <div class="hero-glow" aria-hidden="true"></div>
+      </figure>
+
+      <!-- Main Health Blessing -->
+      <section class="blessing-section" aria-label="Пожелание за здраве">
+        <div class="health-medallion">
+          <span class="medallion-icon" aria-hidden="true">🌿</span>
+          <span>Здраве като дрян</span>
+          <span class="medallion-icon" aria-hidden="true">🌿</span>
+        </div>
+
+        <p class="blessing-lead">
+          Мила Бабо, на този светъл и благ празник ти пожелавам най-ценното на света —
+          <strong>крепко здраве, спокойни дни и дълъг, честит живот!</strong>
+        </p>
+
+        <p class="blessing-text">
+          Нека сърцето ти винаги бие спокойно и радостно, краката ти да са силни и леки,
+          а усмивката да не слиза от лицето ти. Както дрянът цъфти първи посред зима,
+          така и ти да си винаги бодра, жизнена и пълна с сили.
+        </p>
+
+        <blockquote class="folk-blessing">
+          „Колкото искри в бъдника и звезди по коледното небе — толкова здраве,
+          топлина, мир и берекет да влизат всеки ден в дома ти!“
+        </blockquote>
+      </section>
+
+      <!-- Interactive Health Candle & Cornel Cherry Blessings -->
+      <section class="interactive-section" aria-label="Запали свещичка за здраве">
+        <div class="candle-stage">
+          <div id="candle-flame" class="candle-flame lit" aria-hidden="true"></div>
+          <div class="candle-wick" aria-hidden="true"></div>
+          <div class="candle-body" aria-hidden="true"></div>
+          <div class="candle-holder" aria-hidden="true"></div>
+        </div>
+
+        <p id="wish-display" class="wish-display" aria-live="polite">
+          „Да си здрава като дряново клонче и светла като коледна свещичка!“
+        </p>
+
+        <button id="new-wish-btn" class="folk-btn" type="button">
+          🕯️ Изтегли ново пожелание за здраве
+        </button>
+      </section>
+
+      <!-- Signature -->
+      <footer class="card-footer">
+        <div class="divider-ornament" aria-hidden="true">❖ ✦ ❖</div>
+        <p class="signature-intro">С безкрайна обич и благодарност,</p>
+        <p class="signature-name">Твоето внуче ❤️</p>
+        <p class="footer-year">Коледа • За здраве и дълголетие</p>
+      </footer>
+
+      <!-- Bottom Bulgarian Shevitsa Embroidery Border -->
+      <div class="shevitsa-strip" aria-hidden="true"></div>
+    </article>
+  </main>
+
+  <!-- Optional custom MP3 audio element (automatically used if public/music.mp3 exists) -->
+  <audio id="bg-audio" loop preload="auto" playsinline>
+    <source src="/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="/app.js"></script>
+</body>
+</html>

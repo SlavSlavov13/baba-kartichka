@@ -1,0 +1,12 @@
+{
+  "name": "baba-koledna-kartichka",
+  "version": "1.0.0",
+  "description": "Балканска коледна картичка за здраве за баба, готова за Render и UptimeRobot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
